@@ -1,0 +1,13 @@
+numpy>=1.23
+pandas>=1.5
+scipy>=1.9
+scikit-image>=0.20
+scikit-learn>=1.1
+opencv-python>=4.7
+SimpleITK>=2.2
+tqdm>=4.64
+joblib>=1.2
+imageio>=2.25
+medpy>=0.5
+torch>=2.0
+torchvision>=0.15

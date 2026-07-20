@@ -1,0 +1,287 @@
+
+#######################################################################
+Please cite the following paper when using nnU-Net:
+Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021). nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature methods, 18(2), 203-211.
+#######################################################################
+ 
+2026-06-03 03:02:27.498236: do_dummy_2d_data_aug: False 
+2026-06-03 03:02:27.499235: Using splits from existing split file: D:\nnunet_brats18_quick\nnUNet_preprocessed\Dataset501_BraTS18Quick\splits_final.json 
+2026-06-03 03:02:27.499235: The split file contains 1 splits. 
+2026-06-03 03:02:27.500739: Desired fold for training: 0 
+2026-06-03 03:02:27.500739: This split has 228 training and 57 validation cases. 
+
+This is the configuration used by this training:
+Configuration name: 2d
+ {'data_identifier': 'nnUNetPlans_2d', 'preprocessor_name': 'DefaultPreprocessor', 'batch_size': 105, 'patch_size': [192, 160], 'median_image_size_in_voxels': [169.0, 138.0], 'spacing': [1.0, 1.0], 'normalization_schemes': ['ZScoreNormalization', 'ZScoreNormalization', 'ZScoreNormalization', 'ZScoreNormalization'], 'use_mask_for_norm': [True, True, True, True], 'resampling_fn_data': 'resample_data_or_seg_to_shape', 'resampling_fn_seg': 'resample_data_or_seg_to_shape', 'resampling_fn_data_kwargs': {'is_seg': False, 'order': 3, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_seg_kwargs': {'is_seg': True, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_probabilities': 'resample_data_or_seg_to_shape', 'resampling_fn_probabilities_kwargs': {'is_seg': False, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'architecture': {'network_class_name': 'dynamic_network_architectures.architectures.unet.PlainConvUNet', 'arch_kwargs': {'n_stages': 6, 'features_per_stage': [32, 64, 128, 256, 512, 512], 'conv_op': 'torch.nn.modules.conv.Conv2d', 'kernel_sizes': [[3, 3], [3, 3], [3, 3], [3, 3], [3, 3], [3, 3]], 'strides': [[1, 1], [2, 2], [2, 2], [2, 2], [2, 2], [2, 2]], 'n_conv_per_stage': [2, 2, 2, 2, 2, 2], 'n_conv_per_stage_decoder': [2, 2, 2, 2, 2], 'conv_bias': True, 'norm_op': 'torch.nn.modules.instancenorm.InstanceNorm2d', 'norm_op_kwargs': {'eps': 1e-05, 'affine': True}, 'dropout_op': None, 'dropout_op_kwargs': None, 'nonlin': 'torch.nn.LeakyReLU', 'nonlin_kwargs': {'inplace': True}}, '_kw_requires_import': ['conv_op', 'norm_op', 'dropout_op', 'nonlin']}, 'batch_dice': True} 
+ 
+These are the global plan.json settings:
+ {'dataset_name': 'Dataset501_BraTS18Quick', 'plans_name': 'nnUNetPlans', 'original_median_spacing_after_transp': [1.0, 1.0, 1.0], 'original_median_shape_after_transp': [139, 169, 138], 'image_reader_writer': 'SimpleITKIO', 'transpose_forward': [0, 1, 2], 'transpose_backward': [0, 1, 2], 'experiment_planner_used': 'ExperimentPlanner', 'label_manager': 'LabelManager', 'foreground_intensity_properties_per_channel': {'0': {'max': 29422.0, 'mean': 672.9979858398438, 'median': 405.0, 'min': 0.0, 'percentile_00_5': 60.0, 'percentile_99_5': 17011.0, 'std': 1954.78759765625}, '1': {'max': 20094.0, 'mean': 550.7101440429688, 'median': 346.0, 'min': 0.0, 'percentile_00_5': 35.0, 'percentile_99_5': 9281.0, 'std': 988.527587890625}, '2': {'max': 18011.0, 'mean': 640.3431396484375, 'median': 394.0, 'min': 0.0, 'percentile_00_5': 34.0, 'percentile_99_5': 8447.0, 'std': 983.2515869140625}, '3': {'max': 31404.0, 'mean': 918.2572631835938, 'median': 597.0, 'min': 0.0, 'percentile_00_5': 91.0, 'percentile_99_5': 18229.0, 'std': 2035.9456787109375}}} 
+ 
+2026-06-03 03:02:28.511762: Unable to plot network architecture: 
+2026-06-03 03:02:28.511762: No module named 'hiddenlayer' 
+2026-06-03 03:02:28.543915:  
+2026-06-03 03:02:28.543915: Epoch 31 
+2026-06-03 03:02:28.543915: Current learning rate: 0.00419 
+2026-06-03 03:06:54.782522: train_loss -0.8586 
+2026-06-03 03:06:54.783522: val_loss -0.7024 
+2026-06-03 03:06:54.784030: Pseudo dice [np.float32(0.7035), np.float32(0.8008), np.float32(0.8271)] 
+2026-06-03 03:06:54.784030: Epoch time: 266.24 s 
+2026-06-03 03:06:54.784030: Yayy! New best EMA pseudo Dice: 0.7706999778747559 
+2026-06-03 03:06:55.445322:  
+2026-06-03 03:06:55.446326: Epoch 32 
+2026-06-03 03:06:55.446326: Current learning rate: 0.00399 
+2026-06-03 03:11:05.285257: train_loss -0.8593 
+2026-06-03 03:11:05.285257: val_loss -0.7063 
+2026-06-03 03:11:05.286252: Pseudo dice [np.float32(0.7107), np.float32(0.8022), np.float32(0.8259)] 
+2026-06-03 03:11:05.286252: Epoch time: 249.84 s 
+2026-06-03 03:11:05.286252: Yayy! New best EMA pseudo Dice: 0.7716000080108643 
+2026-06-03 03:11:05.876997:  
+2026-06-03 03:11:05.876997: Epoch 33 
+2026-06-03 03:11:05.877996: Current learning rate: 0.00379 
+2026-06-03 03:15:16.104022: train_loss -0.8605 
+2026-06-03 03:15:16.105017: val_loss -0.709 
+2026-06-03 03:15:16.105017: Pseudo dice [np.float32(0.7119), np.float32(0.8102), np.float32(0.8271)] 
+2026-06-03 03:15:16.105017: Epoch time: 250.23 s 
+2026-06-03 03:15:16.105017: Yayy! New best EMA pseudo Dice: 0.7727000117301941 
+2026-06-03 03:15:16.618505:  
+2026-06-03 03:15:16.618505: Epoch 34 
+2026-06-03 03:15:16.619506: Current learning rate: 0.00359 
+2026-06-03 03:19:26.796726: train_loss -0.8621 
+2026-06-03 03:19:26.797730: val_loss -0.7111 
+2026-06-03 03:19:26.797730: Pseudo dice [np.float32(0.7102), np.float32(0.8013), np.float32(0.8373)] 
+2026-06-03 03:19:26.798732: Epoch time: 250.18 s 
+2026-06-03 03:19:26.798732: Yayy! New best EMA pseudo Dice: 0.7738000154495239 
+2026-06-03 03:19:27.305492:  
+2026-06-03 03:19:27.306492: Epoch 35 
+2026-06-03 03:19:27.306492: Current learning rate: 0.00338 
+2026-06-03 03:23:37.906970: train_loss -0.8638 
+2026-06-03 03:23:37.906970: val_loss -0.7079 
+2026-06-03 03:23:37.907969: Pseudo dice [np.float32(0.7105), np.float32(0.7973), np.float32(0.8367)] 
+2026-06-03 03:23:37.907969: Epoch time: 250.6 s 
+2026-06-03 03:23:37.907969: Yayy! New best EMA pseudo Dice: 0.7745000123977661 
+2026-06-03 03:23:38.434662:  
+2026-06-03 03:23:38.435672: Epoch 36 
+2026-06-03 03:23:38.435672: Current learning rate: 0.00318 
+2026-06-03 03:27:49.412012: train_loss -0.8641 
+2026-06-03 03:27:49.413011: val_loss -0.6955 
+2026-06-03 03:27:49.413011: Pseudo dice [np.float32(0.703), np.float32(0.7905), np.float32(0.8248)] 
+2026-06-03 03:27:49.413011: Epoch time: 250.98 s 
+2026-06-03 03:27:49.769347:  
+2026-06-03 03:27:49.770347: Epoch 37 
+2026-06-03 03:27:49.770347: Current learning rate: 0.00297 
+2026-06-03 03:31:59.645761: train_loss -0.8644 
+2026-06-03 03:31:59.646761: val_loss -0.6996 
+2026-06-03 03:31:59.646761: Pseudo dice [np.float32(0.7001), np.float32(0.8051), np.float32(0.8236)] 
+2026-06-03 03:31:59.647761: Epoch time: 249.88 s 
+2026-06-03 03:31:59.647761: Yayy! New best EMA pseudo Dice: 0.7745000123977661 
+2026-06-03 03:32:00.234165:  
+2026-06-03 03:32:00.234165: Epoch 38 
+2026-06-03 03:32:00.235162: Current learning rate: 0.00277 
+2026-06-03 03:36:10.346974: train_loss -0.8649 
+2026-06-03 03:36:10.346974: val_loss -0.7002 
+2026-06-03 03:36:10.346974: Pseudo dice [np.float32(0.7056), np.float32(0.8057), np.float32(0.8186)] 
+2026-06-03 03:36:10.347978: Epoch time: 250.11 s 
+2026-06-03 03:36:10.347978: Yayy! New best EMA pseudo Dice: 0.7748000025749207 
+2026-06-03 03:36:11.050172:  
+2026-06-03 03:36:11.051688: Epoch 39 
+2026-06-03 03:36:11.051688: Current learning rate: 0.00256 
+2026-06-03 03:40:21.255650: train_loss -0.866 
+2026-06-03 03:40:21.255650: val_loss -0.7027 
+2026-06-03 03:40:21.256647: Pseudo dice [np.float32(0.7123), np.float32(0.8003), np.float32(0.8255)] 
+2026-06-03 03:40:21.256647: Epoch time: 250.21 s 
+2026-06-03 03:40:21.256647: Yayy! New best EMA pseudo Dice: 0.7752000093460083 
+2026-06-03 03:40:21.771649:  
+2026-06-03 03:40:21.771649: Epoch 40 
+2026-06-03 03:40:21.772652: Current learning rate: 0.00235 
+2026-06-03 03:44:31.361907: train_loss -0.8669 
+2026-06-03 03:44:31.363912: val_loss -0.6982 
+2026-06-03 03:44:31.363912: Pseudo dice [np.float32(0.706), np.float32(0.8029), np.float32(0.8227)] 
+2026-06-03 03:44:31.364912: Epoch time: 249.59 s 
+2026-06-03 03:44:31.364912: Yayy! New best EMA pseudo Dice: 0.7753999829292297 
+2026-06-03 03:44:31.893985:  
+2026-06-03 03:44:31.894989: Epoch 41 
+2026-06-03 03:44:31.894989: Current learning rate: 0.00214 
+2026-06-03 03:48:41.729942: train_loss -0.8681 
+2026-06-03 03:48:41.730937: val_loss -0.698 
+2026-06-03 03:48:41.730937: Pseudo dice [np.float32(0.6925), np.float32(0.8054), np.float32(0.8281)] 
+2026-06-03 03:48:41.730937: Epoch time: 249.84 s 
+2026-06-03 03:48:42.087472:  
+2026-06-03 03:48:42.087472: Epoch 42 
+2026-06-03 03:48:42.088478: Current learning rate: 0.00192 
+2026-06-03 03:52:52.321782: train_loss -0.8682 
+2026-06-03 03:52:52.321782: val_loss -0.7064 
+2026-06-03 03:52:52.323290: Pseudo dice [np.float32(0.7127), np.float32(0.7994), np.float32(0.8317)] 
+2026-06-03 03:52:52.323290: Epoch time: 250.24 s 
+2026-06-03 03:52:52.323290: Yayy! New best EMA pseudo Dice: 0.7760000228881836 
+2026-06-03 03:52:52.849354:  
+2026-06-03 03:52:52.849354: Epoch 43 
+2026-06-03 03:52:52.850358: Current learning rate: 0.0017 
+2026-06-03 03:57:03.066412: train_loss -0.869 
+2026-06-03 03:57:03.067412: val_loss -0.6926 
+2026-06-03 03:57:03.067412: Pseudo dice [np.float32(0.6979), np.float32(0.7988), np.float32(0.8198)] 
+2026-06-03 03:57:03.067412: Epoch time: 250.22 s 
+2026-06-03 03:57:03.415092:  
+2026-06-03 03:57:03.415092: Epoch 44 
+2026-06-03 03:57:03.416095: Current learning rate: 0.00148 
+2026-06-03 04:01:13.249105: train_loss -0.869 
+2026-06-03 04:01:13.250103: val_loss -0.7007 
+2026-06-03 04:01:13.250103: Pseudo dice [np.float32(0.7007), np.float32(0.8009), np.float32(0.8275)] 
+2026-06-03 04:01:13.250103: Epoch time: 249.84 s 
+2026-06-03 04:01:13.592569:  
+2026-06-03 04:01:13.593569: Epoch 45 
+2026-06-03 04:01:13.593569: Current learning rate: 0.00126 
+2026-06-03 04:05:22.480390: train_loss -0.8702 
+2026-06-03 04:05:22.481391: val_loss -0.7064 
+2026-06-03 04:05:22.481391: Pseudo dice [np.float32(0.6996), np.float32(0.8072), np.float32(0.8347)] 
+2026-06-03 04:05:22.481391: Epoch time: 248.89 s 
+2026-06-03 04:05:22.482390: Yayy! New best EMA pseudo Dice: 0.776199996471405 
+2026-06-03 04:05:22.980356:  
+2026-06-03 04:05:22.981360: Epoch 46 
+2026-06-03 04:05:22.981360: Current learning rate: 0.00103 
+2026-06-03 04:09:34.310568: train_loss -0.8707 
+2026-06-03 04:09:34.310568: val_loss -0.7063 
+2026-06-03 04:09:34.310568: Pseudo dice [np.float32(0.7149), np.float32(0.8002), np.float32(0.8297)] 
+2026-06-03 04:09:34.311568: Epoch time: 251.33 s 
+2026-06-03 04:09:34.311568: Yayy! New best EMA pseudo Dice: 0.7767000198364258 
+2026-06-03 04:09:34.857970:  
+2026-06-03 04:09:34.858970: Epoch 47 
+2026-06-03 04:09:34.859973: Current learning rate: 0.00079 
+2026-06-03 04:13:44.791670: train_loss -0.8713 
+2026-06-03 04:13:44.792669: val_loss -0.6928 
+2026-06-03 04:13:44.792669: Pseudo dice [np.float32(0.6991), np.float32(0.7932), np.float32(0.8211)] 
+2026-06-03 04:13:44.792669: Epoch time: 249.93 s 
+2026-06-03 04:13:45.324858:  
+2026-06-03 04:13:45.324858: Epoch 48 
+2026-06-03 04:13:45.325859: Current learning rate: 0.00055 
+2026-06-03 04:17:55.130167: train_loss -0.8712 
+2026-06-03 04:17:55.131175: val_loss -0.6909 
+2026-06-03 04:17:55.131175: Pseudo dice [np.float32(0.688), np.float32(0.7997), np.float32(0.8213)] 
+2026-06-03 04:17:55.131175: Epoch time: 249.81 s 
+2026-06-03 04:17:55.477183:  
+2026-06-03 04:17:55.478184: Epoch 49 
+2026-06-03 04:17:55.478184: Current learning rate: 0.0003 
+2026-06-03 04:22:05.470031: train_loss -0.8724 
+2026-06-03 04:22:05.470031: val_loss -0.7039 
+2026-06-03 04:22:05.471039: Pseudo dice [np.float32(0.7099), np.float32(0.8003), np.float32(0.8254)] 
+2026-06-03 04:22:05.471039: Epoch time: 249.99 s 
+2026-06-03 04:22:05.999995: Training done. 
+2026-06-03 04:22:06.018528: Using splits from existing split file: D:\nnunet_brats18_quick\nnUNet_preprocessed\Dataset501_BraTS18Quick\splits_final.json 
+2026-06-03 04:22:06.019522: The split file contains 1 splits. 
+2026-06-03 04:22:06.019522: Desired fold for training: 0 
+2026-06-03 04:22:06.019522: This split has 228 training and 57 validation cases. 
+2026-06-03 04:22:06.019522: predicting Brats18_2013_12_1 
+2026-06-03 04:22:06.065946: Brats18_2013_12_1, shape torch.Size([4, 130, 169, 128]), rank 0 
+2026-06-03 04:22:08.312826: predicting Brats18_2013_18_1 
+2026-06-03 04:22:08.369731: Brats18_2013_18_1, shape torch.Size([4, 140, 177, 146]), rank 0 
+2026-06-03 04:22:10.696000: predicting Brats18_2013_22_1 
+2026-06-03 04:22:10.767881: Brats18_2013_22_1, shape torch.Size([4, 139, 164, 157]), rank 0 
+2026-06-03 04:22:13.157685: predicting Brats18_2013_24_1 
+2026-06-03 04:22:13.220914: Brats18_2013_24_1, shape torch.Size([4, 130, 165, 141]), rank 0 
+2026-06-03 04:22:15.309906: predicting Brats18_2013_28_1 
+2026-06-03 04:22:15.374246: Brats18_2013_28_1, shape torch.Size([4, 133, 161, 149]), rank 0 
+2026-06-03 04:22:17.484321: predicting Brats18_2013_6_1 
+2026-06-03 04:22:17.537060: Brats18_2013_6_1, shape torch.Size([4, 133, 167, 144]), rank 0 
+2026-06-03 04:22:19.673175: predicting Brats18_2013_9_1 
+2026-06-03 04:22:19.739457: Brats18_2013_9_1, shape torch.Size([4, 145, 171, 131]), rank 0 
+2026-06-03 04:22:22.009825: predicting Brats18_CBICA_AAB_1 
+2026-06-03 04:22:22.064031: Brats18_CBICA_AAB_1, shape torch.Size([4, 135, 173, 137]), rank 0 
+2026-06-03 04:22:24.222535: predicting Brats18_CBICA_ABE_1 
+2026-06-03 04:22:24.275838: Brats18_CBICA_ABE_1, shape torch.Size([4, 141, 177, 133]), rank 0 
+2026-06-03 04:22:26.491596: predicting Brats18_CBICA_ALX_1 
+2026-06-03 04:22:26.544600: Brats18_CBICA_ALX_1, shape torch.Size([4, 140, 164, 145]), rank 0 
+2026-06-03 04:22:28.911298: predicting Brats18_CBICA_AOD_1 
+2026-06-03 04:22:28.968608: Brats18_CBICA_AOD_1, shape torch.Size([4, 139, 180, 140]), rank 0 
+2026-06-03 04:22:31.173204: predicting Brats18_CBICA_AOO_1 
+2026-06-03 04:22:31.226787: Brats18_CBICA_AOO_1, shape torch.Size([4, 143, 187, 132]), rank 0 
+2026-06-03 04:22:33.532863: predicting Brats18_CBICA_AQO_1 
+2026-06-03 04:22:33.583453: Brats18_CBICA_AQO_1, shape torch.Size([4, 140, 167, 133]), rank 0 
+2026-06-03 04:22:35.777982: predicting Brats18_CBICA_AQP_1 
+2026-06-03 04:22:35.831708: Brats18_CBICA_AQP_1, shape torch.Size([4, 144, 162, 128]), rank 0 
+2026-06-03 04:22:38.302291: predicting Brats18_CBICA_ARW_1 
+2026-06-03 04:22:38.356040: Brats18_CBICA_ARW_1, shape torch.Size([4, 144, 168, 146]), rank 0 
+2026-06-03 04:22:40.761869: predicting Brats18_CBICA_ATF_1 
+2026-06-03 04:22:40.824109: Brats18_CBICA_ATF_1, shape torch.Size([4, 143, 174, 137]), rank 0 
+2026-06-03 04:22:43.260276: predicting Brats18_CBICA_AVV_1 
+2026-06-03 04:22:43.316851: Brats18_CBICA_AVV_1, shape torch.Size([4, 145, 172, 140]), rank 0 
+2026-06-03 04:22:45.716398: predicting Brats18_CBICA_AYA_1 
+2026-06-03 04:22:45.768627: Brats18_CBICA_AYA_1, shape torch.Size([4, 140, 173, 130]), rank 0 
+2026-06-03 04:22:48.045310: predicting Brats18_CBICA_AYI_1 
+2026-06-03 04:22:48.101868: Brats18_CBICA_AYI_1, shape torch.Size([4, 138, 167, 135]), rank 0 
+2026-06-03 04:22:50.319345: predicting Brats18_CBICA_AYW_1 
+2026-06-03 04:22:50.372214: Brats18_CBICA_AYW_1, shape torch.Size([4, 136, 174, 141]), rank 0 
+2026-06-03 04:22:52.517810: predicting Brats18_CBICA_BHB_1 
+2026-06-03 04:22:52.570918: Brats18_CBICA_BHB_1, shape torch.Size([4, 139, 180, 138]), rank 0 
+2026-06-03 04:22:54.808908: predicting Brats18_CBICA_BHM_1 
+2026-06-03 04:22:54.859797: Brats18_CBICA_BHM_1, shape torch.Size([4, 142, 171, 133]), rank 0 
+2026-06-03 04:22:57.113596: predicting Brats18_TCIA01_150_1 
+2026-06-03 04:22:57.169083: Brats18_TCIA01_150_1, shape torch.Size([4, 136, 165, 140]), rank 0 
+2026-06-03 04:22:59.337478: predicting Brats18_TCIA01_221_1 
+2026-06-03 04:22:59.387105: Brats18_TCIA01_221_1, shape torch.Size([4, 140, 167, 131]), rank 0 
+2026-06-03 04:23:01.604797: predicting Brats18_TCIA01_411_1 
+2026-06-03 04:23:01.667755: Brats18_TCIA01_411_1, shape torch.Size([4, 140, 172, 138]), rank 0 
+2026-06-03 04:23:03.893977: predicting Brats18_TCIA01_412_1 
+2026-06-03 04:23:03.948178: Brats18_TCIA01_412_1, shape torch.Size([4, 142, 165, 139]), rank 0 
+2026-06-03 04:23:06.142203: predicting Brats18_TCIA01_448_1 
+2026-06-03 04:23:06.196813: Brats18_TCIA01_448_1, shape torch.Size([4, 138, 152, 132]), rank 0 
+2026-06-03 04:23:08.357238: predicting Brats18_TCIA02_117_1 
+2026-06-03 04:23:08.407773: Brats18_TCIA02_117_1, shape torch.Size([4, 139, 160, 147]), rank 0 
+2026-06-03 04:23:10.621591: predicting Brats18_TCIA02_274_1 
+2026-06-03 04:23:10.674994: Brats18_TCIA02_274_1, shape torch.Size([4, 134, 166, 141]), rank 0 
+2026-06-03 04:23:12.720146: predicting Brats18_TCIA02_300_1 
+2026-06-03 04:23:12.788901: Brats18_TCIA02_300_1, shape torch.Size([4, 136, 167, 138]), rank 0 
+2026-06-03 04:23:14.901958: predicting Brats18_TCIA02_314_1 
+2026-06-03 04:23:14.953172: Brats18_TCIA02_314_1, shape torch.Size([4, 139, 173, 141]), rank 0 
+2026-06-03 04:23:17.058601: predicting Brats18_TCIA02_370_1 
+2026-06-03 04:23:17.116820: Brats18_TCIA02_370_1, shape torch.Size([4, 137, 167, 134]), rank 0 
+2026-06-03 04:23:19.233156: predicting Brats18_TCIA02_455_1 
+2026-06-03 04:23:19.292408: Brats18_TCIA02_455_1, shape torch.Size([4, 139, 176, 138]), rank 0 
+2026-06-03 04:23:21.614469: predicting Brats18_TCIA02_606_1 
+2026-06-03 04:23:21.668418: Brats18_TCIA02_606_1, shape torch.Size([4, 143, 169, 134]), rank 0 
+2026-06-03 04:23:24.061856: predicting Brats18_TCIA02_608_1 
+2026-06-03 04:23:24.114122: Brats18_TCIA02_608_1, shape torch.Size([4, 139, 166, 142]), rank 0 
+2026-06-03 04:23:26.362037: predicting Brats18_TCIA03_199_1 
+2026-06-03 04:23:26.427400: Brats18_TCIA03_199_1, shape torch.Size([4, 142, 175, 136]), rank 0 
+2026-06-03 04:23:28.658932: predicting Brats18_TCIA03_419_1 
+2026-06-03 04:23:28.719779: Brats18_TCIA03_419_1, shape torch.Size([4, 141, 166, 140]), rank 0 
+2026-06-03 04:23:30.998383: predicting Brats18_TCIA04_111_1 
+2026-06-03 04:23:31.048213: Brats18_TCIA04_111_1, shape torch.Size([4, 130, 171, 138]), rank 0 
+2026-06-03 04:23:33.123795: predicting Brats18_TCIA04_361_1 
+2026-06-03 04:23:33.175166: Brats18_TCIA04_361_1, shape torch.Size([4, 141, 158, 137]), rank 0 
+2026-06-03 04:23:35.380027: predicting Brats18_TCIA05_444_1 
+2026-06-03 04:23:35.443000: Brats18_TCIA05_444_1, shape torch.Size([4, 134, 177, 139]), rank 0 
+2026-06-03 04:23:37.603543: predicting Brats18_TCIA06_184_1 
+2026-06-03 04:23:37.659791: Brats18_TCIA06_184_1, shape torch.Size([4, 142, 168, 136]), rank 0 
+2026-06-03 04:23:39.872770: predicting Brats18_TCIA06_332_1 
+2026-06-03 04:23:39.924204: Brats18_TCIA06_332_1, shape torch.Size([4, 138, 172, 140]), rank 0 
+2026-06-03 04:23:42.075985: predicting Brats18_TCIA06_409_1 
+2026-06-03 04:23:42.129467: Brats18_TCIA06_409_1, shape torch.Size([4, 138, 159, 142]), rank 0 
+2026-06-03 04:23:44.289212: predicting Brats18_TCIA06_603_1 
+2026-06-03 04:23:44.344134: Brats18_TCIA06_603_1, shape torch.Size([4, 146, 172, 131]), rank 0 
+2026-06-03 04:23:46.641727: predicting Brats18_TCIA08_113_1 
+2026-06-03 04:23:46.684022: Brats18_TCIA08_113_1, shape torch.Size([4, 129, 157, 129]), rank 0 
+2026-06-03 04:23:48.709045: predicting Brats18_TCIA08_162_1 
+2026-06-03 04:23:48.756484: Brats18_TCIA08_162_1, shape torch.Size([4, 139, 167, 134]), rank 0 
+2026-06-03 04:23:50.947373: predicting Brats18_TCIA09_402_1 
+2026-06-03 04:23:50.999869: Brats18_TCIA09_402_1, shape torch.Size([4, 145, 181, 138]), rank 0 
+2026-06-03 04:23:53.236304: predicting Brats18_TCIA09_493_1 
+2026-06-03 04:23:53.278503: Brats18_TCIA09_493_1, shape torch.Size([4, 135, 158, 136]), rank 0 
+2026-06-03 04:23:55.465259: predicting Brats18_TCIA10_130_1 
+2026-06-03 04:23:55.511342: Brats18_TCIA10_130_1, shape torch.Size([4, 136, 163, 135]), rank 0 
+2026-06-03 04:23:57.642804: predicting Brats18_TCIA10_351_1 
+2026-06-03 04:23:57.692429: Brats18_TCIA10_351_1, shape torch.Size([4, 138, 166, 140]), rank 0 
+2026-06-03 04:23:59.873518: predicting Brats18_TCIA10_410_1 
+2026-06-03 04:23:59.920849: Brats18_TCIA10_410_1, shape torch.Size([4, 135, 171, 140]), rank 0 
+2026-06-03 04:24:02.091143: predicting Brats18_TCIA10_413_1 
+2026-06-03 04:24:02.139630: Brats18_TCIA10_413_1, shape torch.Size([4, 141, 165, 136]), rank 0 
+2026-06-03 04:24:04.362381: predicting Brats18_TCIA10_420_1 
+2026-06-03 04:24:04.410954: Brats18_TCIA10_420_1, shape torch.Size([4, 137, 172, 133]), rank 0 
+2026-06-03 04:24:06.538952: predicting Brats18_TCIA10_490_1 
+2026-06-03 04:24:06.594701: Brats18_TCIA10_490_1, shape torch.Size([4, 139, 164, 132]), rank 0 
+2026-06-03 04:24:08.789046: predicting Brats18_TCIA12_101_1 
+2026-06-03 04:24:08.845429: Brats18_TCIA12_101_1, shape torch.Size([4, 141, 171, 144]), rank 0 
+2026-06-03 04:24:11.056754: predicting Brats18_TCIA13_623_1 
+2026-06-03 04:24:11.105878: Brats18_TCIA13_623_1, shape torch.Size([4, 140, 163, 139]), rank 0 
+2026-06-03 04:24:13.459435: predicting Brats18_TCIA13_653_1 
+2026-06-03 04:24:13.517737: Brats18_TCIA13_653_1, shape torch.Size([4, 140, 185, 145]), rank 0 
+2026-06-03 04:24:25.628555: Validation complete 
+2026-06-03 04:24:25.628555: Mean Validation Dice:  0.6910054300987262 

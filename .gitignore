@@ -1,0 +1,9 @@
+TEFA_UNet_experiment_code/models/
+TEFA_UNet_experiment_code/output3/
+data/
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
+*.pyc
+__pycache__/
+.venv/

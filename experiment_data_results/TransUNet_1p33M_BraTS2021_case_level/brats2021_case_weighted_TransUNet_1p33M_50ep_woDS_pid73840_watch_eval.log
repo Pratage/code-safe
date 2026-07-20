@@ -1,0 +1,4 @@
+[2026-06-10 19:38:53] Waiting for direct TransUNet training PID 73840.
+[2026-06-10 23:58:55] Training process exited. Checking log.csv.
+[2026-06-10 23:58:55] Last epoch in log.csv: 49.
+[2026-06-10 23:58:55] Running CaseCalculate evaluation.

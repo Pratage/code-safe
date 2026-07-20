@@ -1,0 +1,156 @@
+Config -----
+name: brats2021_case_weighted_NestedUnet_1p33M_50ep_woDS
+arch: NestedUnet
+deepsupervision: False
+dataset: BraTS2021
+input_channels: 4
+context_slices: 1
+base_channels: 11
+bottleneck_channels: 148
+transunet_base_channels: 16
+transunet_embed_dim: 0
+transunet_heads: 8
+transunet_layers: 4
+transunet_dropout: 0.1
+image_ext: npy
+mask_ext: npy
+aug: True
+loss: WeightedBCEDiceLoss
+epochs: 50
+early_stop: 50
+batch_size: 32
+optimizer: AdamW
+lr: 0.0001
+momentum: 0.9
+weight_decay: 0.0001
+nesterov: False
+split_level: case
+val_ratio: 0.2
+seed: 41
+num_workers: 8
+val_workers: 4
+data_root: ..\..\data\processed_brats2021\2D
+------------
+train_cases:1000
+val_cases:251
+train_num:64903
+val_num:16534
+=> creating model NestedUnet
+1328373
+Epoch [0/50]
+loss 1.1752 - iou 0.3319 - dice 0.0559 - val_loss 1.0443 - val_iou 0.4524 - val_dice 0.0949
+=> saved best model
+Epoch [1/50]
+loss 0.8868 - iou 0.6400 - dice 0.2153 - val_loss 0.7246 - val_iou 0.6997 - val_dice 0.3769
+=> saved best model
+Epoch [2/50]
+loss 0.3969 - iou 0.7942 - dice 0.6769 - val_loss 0.3468 - val_iou 0.7790 - val_dice 0.7709
+=> saved best model
+Epoch [3/50]
+loss 0.1708 - iou 0.8181 - dice 0.8611 - val_loss 0.2552 - val_iou 0.7789 - val_dice 0.8389
+Epoch [4/50]
+loss 0.1336 - iou 0.8254 - dice 0.8915 - val_loss 0.2209 - val_iou 0.7925 - val_dice 0.8661
+=> saved best model
+Epoch [5/50]
+loss 0.1221 - iou 0.8299 - dice 0.9011 - val_loss 0.2106 - val_iou 0.7899 - val_dice 0.8710
+Epoch [6/50]
+loss 0.1166 - iou 0.8338 - dice 0.9057 - val_loss 0.2052 - val_iou 0.7943 - val_dice 0.8754
+=> saved best model
+Epoch [7/50]
+loss 0.1129 - iou 0.8375 - dice 0.9087 - val_loss 0.2043 - val_iou 0.7873 - val_dice 0.8708
+Epoch [8/50]
+loss 0.1099 - iou 0.8407 - dice 0.9109 - val_loss 0.1942 - val_iou 0.8012 - val_dice 0.8811
+=> saved best model
+Epoch [9/50]
+loss 0.1069 - iou 0.8440 - dice 0.9130 - val_loss 0.1909 - val_iou 0.8059 - val_dice 0.8840
+=> saved best model
+Epoch [10/50]
+loss 0.1043 - iou 0.8467 - dice 0.9147 - val_loss 0.1868 - val_iou 0.8075 - val_dice 0.8854
+=> saved best model
+Epoch [11/50]
+loss 0.1023 - iou 0.8493 - dice 0.9162 - val_loss 0.1903 - val_iou 0.8031 - val_dice 0.8829
+Epoch [12/50]
+loss 0.0998 - iou 0.8521 - dice 0.9179 - val_loss 0.1823 - val_iou 0.8119 - val_dice 0.8881
+=> saved best model
+Epoch [13/50]
+loss 0.0978 - iou 0.8543 - dice 0.9192 - val_loss 0.1877 - val_iou 0.8105 - val_dice 0.8873
+Epoch [14/50]
+loss 0.0950 - iou 0.8574 - dice 0.9211 - val_loss 0.1806 - val_iou 0.8149 - val_dice 0.8903
+=> saved best model
+Epoch [15/50]
+loss 0.0933 - iou 0.8595 - dice 0.9223 - val_loss 0.1812 - val_iou 0.8139 - val_dice 0.8894
+Epoch [16/50]
+loss 0.0913 - iou 0.8618 - dice 0.9236 - val_loss 0.1795 - val_iou 0.8177 - val_dice 0.8917
+=> saved best model
+Epoch [17/50]
+loss 0.0897 - iou 0.8634 - dice 0.9246 - val_loss 0.1779 - val_iou 0.8162 - val_dice 0.8912
+Epoch [18/50]
+loss 0.0881 - iou 0.8654 - dice 0.9258 - val_loss 0.1826 - val_iou 0.8135 - val_dice 0.8897
+Epoch [19/50]
+loss 0.0863 - iou 0.8674 - dice 0.9270 - val_loss 0.1843 - val_iou 0.8112 - val_dice 0.8881
+Epoch [20/50]
+loss 0.0844 - iou 0.8694 - dice 0.9281 - val_loss 0.1737 - val_iou 0.8211 - val_dice 0.8939
+=> saved best model
+Epoch [21/50]
+loss 0.0832 - iou 0.8710 - dice 0.9290 - val_loss 0.1777 - val_iou 0.8196 - val_dice 0.8931
+Epoch [22/50]
+loss 0.0818 - iou 0.8723 - dice 0.9298 - val_loss 0.1774 - val_iou 0.8209 - val_dice 0.8941
+Epoch [23/50]
+loss 0.0807 - iou 0.8737 - dice 0.9307 - val_loss 0.1750 - val_iou 0.8210 - val_dice 0.8940
+Epoch [24/50]
+loss 0.0796 - iou 0.8750 - dice 0.9314 - val_loss 0.1818 - val_iou 0.8142 - val_dice 0.8897
+Epoch [25/50]
+loss 0.0786 - iou 0.8764 - dice 0.9322 - val_loss 0.1735 - val_iou 0.8234 - val_dice 0.8959
+=> saved best model
+Epoch [26/50]
+loss 0.0778 - iou 0.8773 - dice 0.9327 - val_loss 0.1729 - val_iou 0.8242 - val_dice 0.8962
+=> saved best model
+Epoch [27/50]
+loss 0.0770 - iou 0.8782 - dice 0.9333 - val_loss 0.1776 - val_iou 0.8196 - val_dice 0.8936
+Epoch [28/50]
+loss 0.0759 - iou 0.8796 - dice 0.9341 - val_loss 0.1751 - val_iou 0.8219 - val_dice 0.8948
+Epoch [29/50]
+loss 0.0753 - iou 0.8805 - dice 0.9346 - val_loss 0.1757 - val_iou 0.8209 - val_dice 0.8941
+Epoch [30/50]
+loss 0.0745 - iou 0.8813 - dice 0.9351 - val_loss 0.1744 - val_iou 0.8226 - val_dice 0.8955
+Epoch [31/50]
+loss 0.0739 - iou 0.8821 - dice 0.9355 - val_loss 0.1756 - val_iou 0.8212 - val_dice 0.8945
+Epoch [32/50]
+loss 0.0732 - iou 0.8831 - dice 0.9361 - val_loss 0.1762 - val_iou 0.8222 - val_dice 0.8957
+Epoch [33/50]
+loss 0.0726 - iou 0.8838 - dice 0.9365 - val_loss 0.1764 - val_iou 0.8206 - val_dice 0.8940
+Epoch [34/50]
+loss 0.0720 - iou 0.8845 - dice 0.9369 - val_loss 0.1748 - val_iou 0.8249 - val_dice 0.8968
+=> saved best model
+Epoch [35/50]
+loss 0.0717 - iou 0.8850 - dice 0.9372 - val_loss 0.1759 - val_iou 0.8218 - val_dice 0.8948
+Epoch [36/50]
+loss 0.0711 - iou 0.8857 - dice 0.9376 - val_loss 0.1726 - val_iou 0.8256 - val_dice 0.8970
+=> saved best model
+Epoch [37/50]
+loss 0.0706 - iou 0.8865 - dice 0.9381 - val_loss 0.1728 - val_iou 0.8244 - val_dice 0.8967
+Epoch [38/50]
+loss 0.0702 - iou 0.8869 - dice 0.9383 - val_loss 0.1727 - val_iou 0.8238 - val_dice 0.8961
+Epoch [39/50]
+loss 0.0697 - iou 0.8875 - dice 0.9386 - val_loss 0.1754 - val_iou 0.8226 - val_dice 0.8954
+Epoch [40/50]
+loss 0.0694 - iou 0.8879 - dice 0.9389 - val_loss 0.1748 - val_iou 0.8222 - val_dice 0.8952
+Epoch [41/50]
+loss 0.0690 - iou 0.8885 - dice 0.9392 - val_loss 0.1715 - val_iou 0.8255 - val_dice 0.8973
+Epoch [42/50]
+loss 0.0687 - iou 0.8888 - dice 0.9394 - val_loss 0.1718 - val_iou 0.8253 - val_dice 0.8971
+Epoch [43/50]
+loss 0.0684 - iou 0.8891 - dice 0.9396 - val_loss 0.1745 - val_iou 0.8232 - val_dice 0.8961
+Epoch [44/50]
+loss 0.0682 - iou 0.8894 - dice 0.9397 - val_loss 0.1740 - val_iou 0.8236 - val_dice 0.8961
+Epoch [45/50]
+loss 0.0679 - iou 0.8899 - dice 0.9400 - val_loss 0.1715 - val_iou 0.8262 - val_dice 0.8978
+=> saved best model
+Epoch [46/50]
+loss 0.0677 - iou 0.8902 - dice 0.9402 - val_loss 0.1734 - val_iou 0.8247 - val_dice 0.8968
+Epoch [47/50]
+loss 0.0674 - iou 0.8905 - dice 0.9404 - val_loss 0.1738 - val_iou 0.8245 - val_dice 0.8969
+Epoch [48/50]
+loss 0.0673 - iou 0.8906 - dice 0.9405 - val_loss 0.1729 - val_iou 0.8250 - val_dice 0.8971
+Epoch [49/50]
+loss 0.0672 - iou 0.8907 - dice 0.9405 - val_loss 0.1727 - val_iou 0.8255 - val_dice 0.8975

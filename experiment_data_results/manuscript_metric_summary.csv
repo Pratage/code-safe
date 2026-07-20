@@ -1,0 +1,8 @@
+experiment,WT_Dice,TC_Dice,ET_Dice,WT_HD95,TC_HD95,ET_HD95,source_csv
+"TEFA-UNet full, BraTS2018",0.8967,0.8087,0.6974,4.9538,6.8666,5.9717,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\TEFA_UNet_weighted_case_level\case_summary.csv
+"2D nnU-Net, BraTS2018",0.8909,0.7869,0.6984,4.7289,7.1205,4.8872,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\nnUNet_2d_50epochs_valbest\nnunet_case_summary_wttcet_valbest.csv
+"TEFA-UNet compact, BraTS2018",0.8802,0.7914,0.6611,7.8906,8.9137,7.9943,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\TEFA_UNet_1p33M_BraTS2018_case_level\case_summary.csv
+"TransUNet compact, BraTS2018",0.8889,0.7948,0.6505,6.4255,7.1841,5.9333,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\TransUNet_1p33M_BraTS2018_case_level\case_summary.csv
+"TEFA-UNet compact, BraTS2021",0.9149,0.8852,0.8311,3.3494,3.2685,2.5960,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\TEFA_UNet_1p33M_BraTS2021_case_level\case_summary.csv
+"TransUNet compact, BraTS2021",0.9196,0.8871,0.8366,3.4348,3.2170,2.6324,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\TransUNet_1p33M_BraTS2021_case_level\case_summary.csv
+"2D nnU-Net, BraTS2021",0.9268,0.8934,0.8464,4.4143,3.8110,2.8289,C:\Users\lenovo\Desktop\code-safe-main\experiment_data_results\nnUNet_BraTS2021_2d_50epochs_valbest\nnunet_case_summary_wttcet_valbest.csv

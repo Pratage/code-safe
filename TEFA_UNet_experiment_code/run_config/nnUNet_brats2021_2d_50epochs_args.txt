@@ -1,0 +1,9 @@
+dataset_id: 502
+dataset_name: BraTS2021Internal
+trainer: nnUNetTrainer_50epochs
+configuration: 2d
+fold: 0
+split_level: case
+val_ratio: 0.2
+seed: 41
+label_mapping: BraTS label 4 is converted to nnU-Net label 3 during raw dataset preparation

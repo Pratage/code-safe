@@ -1,0 +1,5 @@
+[2026-06-10 13:45:42] Waiting for training process PID 55184.
+[2026-06-10 19:09:55] Training process exited. Checking epoch count.
+[2026-06-10 19:09:55] Last epoch in log.csv: 49.
+[2026-06-10 19:09:55] Running CaseCalculate evaluation.
+[2026-06-10 19:23:44] Manual CaseCalculate evaluation and archive completed: D:\BaiduSyncdisk\J20251123\J20260301\x___1´óÐÞ\v1\output1\submission_package_final\experiment\TEFA_UNet_1p33M_BraTS2021_case_level
